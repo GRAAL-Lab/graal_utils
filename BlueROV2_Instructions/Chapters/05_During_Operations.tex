@@ -1,0 +1,56 @@
+\section{During Operations}
+
+\subsection{Monitoring and situational awareness}
+
+While operating the ROV, continuously monitor telemetry, video feed, and 
+tether tension. Always monitor the area for other vessels and boats navigating 
+nearby: they could get stuck in the tether or cut it with their propellers.
+
+QGroundControl will alert you when the battery is running low. The battery 
+lasts approximately one hour under normal use; do not ignore low battery 
+warnings, as running the battery flat will cut power to the ROV mid-dive.
+
+If abnormal behaviour is observed (e.g.\ loss of control, unstable movement, 
+or sensor failure), stop the vehicle and investigate before continuing.
+
+When operating for extended periods, monitor the temperature of the topside 
+electronics (Fathom-X and UGPS), especially in warm environments.
+
+If two people are available, it is recommended to assign clear roles: one 
+person on the controls and one watching the tether and the surroundings. 
+Some operations should not be attempted alone.
+
+\subsection{Tether management}
+
+Avoid excessive tether tension, as this can affect manoeuvrability and damage 
+the cable. Be aware of obstacles such as rocks, structures, or debris that 
+may entangle the tether.
+
+Before starting, take note of the tide conditions. A significant drop in water 
+level during the mission can make it difficult or impossible to reach the ROV 
+from the dock when recovering it.
+
+\subsection{Data recording and mission log}
+
+Data is not recorded automatically. If you are using ROS, start your bag 
+recording before beginning the mission and verify that it is actively writing.
+
+It is equally important to keep a manual mission log throughout the 
+experiment. This does not need to be elaborate — a plain text file with 
+timestamped entries is sufficient. Log any event that might be relevant when 
+analysing the data afterwards: the start and end of each run, any anomalies, 
+configuration changes, or interruptions. An example entry might look like:
+
+\begin{verbatim}
+10:32 - Started rosbag recording. ROV deployed.
+10:45 - ROV reached waypoint A. Slight tether tension noticed.
+10:51 - Aborted run due to UGPS signal loss. ROV surfaced.
+10:55 - UGPS signal restored. Restarted recording, new bag.
+11:10 - End of session. ROV recovered.
+\end{verbatim}
+
+Cross-referencing the mission log with the rosbag timestamps is invaluable 
+when debugging unexpected behaviour in post-processing.
+
+\subsection{What to do if something goes wrong}
+See Appendix~B.

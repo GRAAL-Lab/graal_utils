@@ -1,0 +1,55 @@
+\section{System Overview}
+
+\subsection{The BlueROV2 and our configuration}
+The BlueROV2 is a Remotely Operated Vehicle (ROV) sold by Blue Robotics. It is cost-effective and therefore widely used by universities for research and teaching purposes \cite{bluerov2_datasheet}.
+
+The GRAAL lab purchased it in \textit{2024}. We have the version rated for 300\,m depth, in the heavy configuration (8 thrusters). Over the years, several modifications have been made.
+
+Our catamaran's name is Ulisse, and the BlueROV2 was named Argo after Ulisse's dog in the Odyssey. One day Argo will be integrated with it to conduct an autonomous operation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Figures/argo.jpg}
+    \caption{Argo on CSSN's dock.}
+    \label{fig:argo}
+\end{figure}
+
+\subsection{Sensors and payload}
+
+The following sensors and payload are currently mounted and connected to the BlueROV2:
+\begin{itemize}
+    \item Pressure sensor (barometer)
+    \item IMU sensor
+    \item Compass
+    \item Internal pressure sensor
+    \item Leak sensor
+    \item Camera
+    \item DVL (added)
+    \item UGPS (added)
+    \item 3D sonar (added)
+\end{itemize}
+
+The external pressure sensor \href{https://bluerobotics.com/store/sensors-cameras/sensors/bar-depth-pressure-sensor/}{Bar30} by BlueRobotics is a high-resolution barometer that can measure up to 30bar of pressure, approximately 300m depth.
+
+The \href{https://bluerobotics.com/store/sensors-cameras/cameras/cam-usb-low-light-r1/}{digital camera} is an HD RGB camera suited for low-light environments. It can be tilted with the joystick commands. 
+
+The \href{https://docs.waterlinked.com/dvl/dvl-a50/}{DVL-A50} by WaterLinked is integrated on the ROV and mounted on the bottom rack extension. This very small DVL returns velocity measurements and is known to be quite reliable \cite{waterlinked_sonar3d15}. 
+
+On the same bottom rack, a waterproof box is also mounted. It will host the \href{https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/}{NVIDIA Jetson Orin Nano} to run navigation algorithms and SLAM on board in real time. This part of the project is still a work in progress; the Jetson is being tested from the topside station.
+
+The \href{https://www.waterlinked.com/shop/underwater-gps-g2-standard-kit-132#attribute_values=59}{Underwater GPS G2 Standard Kit} is a Short Baseline (SBL) acoustic localisation system (despite the name, it is not a true GPS) developed by Water Linked. It includes an antenna, a locator and a topside unit. The antenna has four receivers that detect the locator's acoustic signal and calculate its relative position. The topside unit provides a GPS position and computes the global position of the ROV. The locator, mounted on the BlueROV2 and connected to its electronics board, is the A1 model.
+
+The \href{https://www.waterlinked.com/shop/wl-21045-2-sonar-3d-15-689}{Sonar 3D-15} is a compact 3D sonar developed by Water Linked, which we mounted on an additional upper rack, together with additional 3D-printed foam for protection and buoyancy. 
+
+
+\subsection{Topside equipment (Fathom-X, tether, UGPS antenna)}
+We have several accessories for the BlueROV2. These include a 300\,m tether on a spool (used for data only, not for power), the Fathom-X box that provides the interface between the tether and the topside computer via Ethernet, and the antenna for the UGPS system, which listens to the locator and calculates its position. The UGPS topside box is connected both to the antenna and to the Fathom-X, and has been modified to include an Ethernet port that shares the data. The system is powered by a lithium battery. We have four in total, two from Blue Robotics and two newer ones from another manufacturer that perform better. We have BlueRobotics's battery charger.
+
+\subsection{Network architecture}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Figures/electronic diagram blueROV.png}
+    \caption{Electronic diagram of the BlueROV2}
+    \label{fig:electronicdiagram}
+\end{figure}

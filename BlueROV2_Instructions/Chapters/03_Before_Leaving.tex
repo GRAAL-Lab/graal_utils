@@ -1,0 +1,106 @@
+\subsection{Equipment checklist}
+
+If you are going to test at CSSN (Marina Militare in La Spezia), there is 
+useful material available in the orange hard case in the Sea Lab. This includes 
+cable ties, pliers, screwdrivers, Ethernet cables, power cables, extensions, 
+and adaptors. You may still want to bring an additional power strip and extra 
+cable ties. In case of missing equipment, it is usually possible to ask the 
+local staff for assistance.
+
+If you are not testing at CSSN, you must ensure that all required equipment 
+is brought with you. A full checklist is provided below.
+
+\begin{infobox}
+The cable connecting the UGPS antenna to the Fathom-X is only 10\,m long. 
+Estimate the distance between your planned antenna mounting point and the 
+topside station before leaving, and bring an extension if needed.
+\end{infobox}
+
+\clearpage
+\section*{Field Deployment Checklist}
+
+\textbf{Core equipment}
+\begin{itemize}
+    \item[$\square$] BlueROV2 with tether on spool
+    \item[$\square$] Fathom-X box with Ethernet switch
+    \item[$\square$] Tether cable (spool to Fathom-X)
+    \item[$\square$] UGPS antenna
+    \item[$\square$] UGPS topside box
+    \item[$\square$] UGPS connection cable (black cable)
+    \item[$\square$] UGPS power cable
+    \item[$\square$] 4 lithium batteries (charged, see Section~\ref{sec:charging})
+    \item[$\square$] Battery adapter cable
+    \item[$\square$] Battery charger
+    \item[$\square$] Charger power cable
+    \item[$\square$] Laptop with Ethernet port
+    \item[$\square$] Joystick and cable
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Additional equipment} (bring if not testing at CSSN, or as needed)
+\begin{itemize}
+    \item[$\square$] Ethernet cables (at least 3)
+    \item[$\square$] Extra network switch
+    \item[$\square$] Power cables and adaptors
+    \item[$\square$] Power extension / cable reel
+    \item[$\square$] Power strip
+    \item[$\square$] Cable ties (large quantity)
+    \item[$\square$] Protective covers (Fathom-X / UGPS)
+    \item[$\square$] Tools (screwdrivers, pliers, drill if needed)
+    \item[$\square$] Jetson (only needed if used as external compute unit; 
+                     bring power supply, display, and input devices)
+\end{itemize}
+
+\subsection{Pre-departure ROV check}
+
+Before leaving the lab, perform a quick inspection of the ROV:
+
+\begin{itemize}
+    \item Check the O-rings on all enclosures for dirt, damage, or 
+    deformation. Clean and re-grease if needed.
+    \item Inspect the tether for cuts, kinks, or loose connectors, 
+    and confirm it is properly spooled.
+    \item Check that all penetrators are tight and show no sign of 
+    corrosion or leakage from previous dives.
+    \item Verify that thrusters spin freely and are free of debris.
+    \item Confirm that no components were left disassembled or 
+    modified from the previous session.
+\end{itemize}
+
+
+\subsection{Charging the batteries}
+\label{sec:charging}
+
+Charge the batteries the night before the experiment. To charge a battery, 
+connect it to the Blue Robotics battery charger, select the number of cells 
+(printed on the battery label), and select the charge mode.
+
+\begin{infobox}
+If there is no power source available at the experiment location, the 
+batteries may also be needed to power the Fathom-X box and the UGPS 
+topside unit. Plan accordingly and bring enough charged batteries.
+\end{infobox}
+
+Store charged batteries in the fireproof bags until departure.
+
+\subsection{Software and laptop check}
+
+Before leaving, verify the following on your laptop:
+
+\begin{itemize}
+    \item \href{https://docs.qgroundcontrol.com/master/en/qgc-user-guide/getting_started/download_and_install.html}{QGroundControl} 
+    is installed and launches correctly.
+    \item The Ethernet interface is configured with a static IP address 
+    on the \texttt{192.168.2.x} subnet (see Section~\ref{sec:network}).
+    \item Your joystick is recognised by the operating system.
+\end{itemize}
+
+\subsection{Weather and environmental conditions}
+
+Before heading out, check the weather forecast and local water conditions. 
+Strong wind affects surface handling of the ROV and makes tether management 
+harder. Rain can be a problem for topside electronics, particularly the 
+Fathom-X and UGPS topside unit, which should be kept under cover.
+
+If conditions are marginal, it is better to postpone. A wasted trip is 
+preferable to damaged equipment or a safety incident.

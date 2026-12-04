@@ -1,0 +1,113 @@
+\section{Field Setup}
+
+Once you arrive at the testing location, verify that all required equipment 
+is available before starting the setup.
+
+\subsection{Setting up the topside station}
+
+Begin with the topside station before powering the ROV, so that the network 
+is ready when the ROV boots.
+
+Connect the Fathom-X box to the Ethernet switch, then connect the tether 
+between the spool and the Fathom-X. Connect your laptop to the switch using 
+an Ethernet cable, and plug the joystick into your laptop.
+
+The Fathom-X is powered by a lithium battery. Connect one battery to it 
+once the rest of the topside station is assembled.
+
+\begin{infobox}
+Do not connect the ROV battery yet. Insert it as the last step before 
+deployment, to avoid wasting charge and overheating the onboard sensors 
+while the rest of the system is being set up.
+\end{infobox}
+
+If you are using a Jetson device at the control station (i.e.\ not installed 
+inside the ROV), connect it to the same Ethernet switch and provide power, 
+a display, and input devices.
+
+\subsection{Setting up the UGPS}
+
+Place the UGPS topside unit outdoors with a clear view of the sky. In hot 
+conditions, avoid direct sunlight. Ensure the enclosure is protected from 
+rain or debris.
+
+Connect the black cable between the Fathom-X and the UGPS topside box, 
+then connect the topside box to the Ethernet switch and provide power.
+
+Mount the antenna so that the receivers are approximately 20--50\,cm below 
+the water surface. When extending the pole, ensure that the internal cable 
+is not pinched at any joint. The pole must be perfectly vertical — any tilt 
+will introduce errors in the position estimate. Secure the mounting system 
+firmly, using cable ties if needed.
+
+Connect the antenna cable to the topside box. To verify that the system is 
+operational, open the topside box and check that the ready LED on the 
+internal board is green. If it is not, disconnect and reconnect the antenna 
+cable and check again. For further troubleshooting, refer to the Water Linked 
+documentation in Appendix~A.
+
+From your laptop, open the UGPS interface (\texttt{192.168.2.94}) to 
+configure the antenna position. Two options are available:
+
+\begin{itemize}
+    \item \textbf{Manual entry} (recommended for static setups): enter the 
+    antenna coordinates directly, for example from Google Maps.
+    \item \textbf{GPS-based} (useful on a moving platform such as a boat): 
+    the topside unit's GPS module provides the position automatically, 
+    provided that the antenna offset relative to the unit has been configured.
+\end{itemize}
+
+If you have partial information about the environment (e.g.\ operating near 
+a dock or with a limited tether length), you can also restrict the search 
+range and direction of the antenna in the same interface.
+
+\subsection{Preparing and inspecting the ROV}
+
+Perform a visual inspection of the ROV before installing the battery. Check 
+that cables are intact, thrusters are free of debris, and all penetrators 
+are properly tightened. If anything looks different from how it was left 
+after the previous session, investigate before proceeding.
+
+To install the battery, open the lower enclosure by removing the safety lock 
+and carefully pulling the lid. If the interior is not completely dry, 
+do not proceed — identify the source of moisture and resolve it before 
+deployment. Once confirmed dry, insert the charged battery and ensure a 
+firm connection.
+
+When closing the enclosure, pay close attention to alignment. The lid is 
+asymmetrical and must be positioned correctly to avoid damaging the O-rings 
+or pinching cables. Insert it carefully, then reapply the lock and penetrator.
+
+\subsection{Pre-dive checks in QGroundControl}
+
+Open QGroundControl on your laptop. If this is your first time, follow the 
+setup instructions linked in Appendix~A before continuing.
+
+Verify the following before arming:
+
+\begin{itemize}
+    \item The vehicle is recognised in QGC and telemetry data is visible.
+    \item Open BlueOS (\texttt{192.168.2.2}) and confirm that ArduSub is 
+    running, the camera feed is visible, and no warnings are shown.
+    \item The joystick is detected and correctly mapped in QGC. 
+    Refer to the joystick guide in Appendix~A for the default control layout.
+\end{itemize}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\linewidth]{Figures/QGC_screenshot.png}
+    \caption{The Fly View, used to command and monitor the vehicle when \textit{flying}.}
+    \label{fig:qgc_arm}
+\end{figure}
+
+To arm the vehicle, use the arming control in QGC (see screenshot in 
+Figure~\ref{fig:qgc_arm}). Once armed, perform a short dry thruster test 
+to confirm that all thrusters respond correctly before entering the water.
+
+\begin{infobox}
+IMU calibration is highly recommended to improve heading and attitude 
+estimates, and only needs to be done once per setup (or after configuration 
+changes). Run the Roll270 calibration in QGC and follow the on-screen instructions 
+. It is easier with two people — one to operate the laptop 
+and one to hold and rotate the ROV.
+\end{infobox}

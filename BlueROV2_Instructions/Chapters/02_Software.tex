@@ -1,0 +1,75 @@
+\section{Software and Access}
+
+\subsection{Required software on the laptop}
+
+The only software that must be installed on the laptop before going to the field 
+is \textbf{QGroundControl} (QGC), the ground control station application used to 
+monitor and control the ROV. It is free and available for Windows, macOS, and 
+Linux at \href{https://docs.qgroundcontrol.com/master/en/qgc-user-guide/getting_started/download_and_install.html}{this link}.
+
+Your laptop must have a physical Ethernet port (or a reliable USB-to-Ethernet 
+adapter), as the connection to the ROV is wired. A web browser is also required 
+to access the onboard web interfaces.
+
+
+\subsection{Network configuration}
+\label{sec:network}
+
+The ROV and topside electronics communicate over a local wired network. 
+All devices (the ROV, the Fathom-X box, the UGPS topside unit, and the laptop) are connected through an Ethernet switch.
+
+The ROV's onboard network uses the \texttt{192.168.2.x} subnet. 
+Your laptop must be configured with a static IP address on this subnet 
+in order to communicate with the ROV, as described \href{https://bluerobotics.com/learn/bluerov2-software-setup/#network-setup}{here}. Use the following settings:
+
+\begin{itemize}
+    \item \textbf{IP address:} \texttt{192.168.2.1}
+    \item \textbf{Subnet mask:} \texttt{255.255.255.0}
+    \item \textbf{Gateway:} leave empty or set to \texttt{192.168.2.1}
+\end{itemize}
+
+Do not use DHCP for this interface, as the ROV does not run a DHCP server 
+by default. Instructions for setting a static IP vary by operating system; 
+refer to Appendix~A for links.
+
+
+\subsection{Web interfaces}
+\label{sec:webinterfaces}
+
+Once the network is configured and the system is powered, several interfaces 
+are accessible from a browser on the laptop. Each serves a distinct purpose.
+
+\subsubsection{BlueOS — \texttt{192.168.2.2}}
+
+BlueOS is the main onboard interface provided by Blue Robotics. It runs on the 
+Raspberry Pi inside the ROV and acts as the central management dashboard. 
+From BlueOS you can:
+
+\begin{itemize}
+    \item Monitor the status of ArduSub, the autopilot firmware that controls 
+    the vehicle;
+    \item View system logs and sensor data;
+    \item Configure networking and extensions;
+    \item Update firmware.
+\end{itemize}
+
+This is the first interface to open when powering the system. 
+
+\subsubsection{3D Sonar interface — \texttt{192.168.2.115}}
+
+This interface is provided by the Water Linked 3D sonar. It allows you to 
+visualise acoustic data in real time and adjust parameters such as range, 
+gain, and resolution. It is primarily used during operation to monitor the 
+surrounding environment and detect obstacles or structures.
+
+\subsubsection{UGPS interface — \texttt{192.168.2.94}}
+
+This interface is provided by the Water Linked Underwater GPS system. 
+It displays the estimated position of the ROV relative to the antenna, 
+and optionally in global coordinates if the antenna position has been 
+configured. It also allows you to set the antenna position, adjust 
+search range and direction, and monitor acoustic signal quality.
+
+\subsection{Useful repos}
+
+\textcolor{red}{TODO: Add useful repos (e.g. control, ros..)}
